@@ -98,7 +98,7 @@ const push = r => r.players.forEach((p, i) => send(p.ws, r.phase === 'lobby' ? l
 const lobbyView = (r, i) => ({ t: 'state', code: r.code, size: r.size, phase: 'lobby', you: i, players: r.players.map(p => ({ name: p.name, on: !!p.ws })) });
 
 const server = http.createServer((req, res) => {
-  fs.readFile(path.join(__dirname, 'public', 'index.html'), (e, d) => { res.writeHead(e ? 500 : 200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(d); });
+  fs.readFile(path.join(__dirname, 'index.html'), (e, d) => { res.writeHead(e ? 500 : 200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(d); });
 });
 const wss = new WebSocketServer({ server });
 
